@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Medical Terminology 1 — Quiz · MD Talk</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:       #0f1e35;
+  --navy-mid:   #1a2f4a;
+  --navy-light: #243d58;
+  --gold:       #b8976a;
+  --gold-light: #d4b896;
+  --gold-pale:  #f0e8da;
+  --cream:      #f8f4ee;
+  --cream-dark: #ece5d9;
+  --white:      #ffffff;
+  --text:       #1c1c1c;
+  --muted:      #6b7280;
+  --correct:    #2d6a4f;
+  --correct-bg: #eaf4ef;
+  --wrong:      #8b2020;
+  --wrong-bg:   #fdf0f0;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BG TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184,151,106,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, rgba(184,151,106,.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── DOT GRID ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: radial-gradient(circle, rgba(184,151,106,.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.wrap {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 16px 60px;
+}
+
+/* ── BRAND ── */
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); opacity: .7;
+  padding: 28px 0 0;
+  text-align: center;
+}
+
+/* ══════════════════════════════
+   WELCOME SCREEN
+══════════════════════════════ */
+#screen-welcome {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 0 40px;
+  max-width: 520px; width: 100%;
+}
+.welcome-label {
+  font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.welcome-label::before,
+.welcome-label::after {
+  content: ''; display: block;
+  width: 36px; height: 1px; background: var(--gold); opacity: .4;
+}
+.welcome-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 8vw, 68px);
+  font-weight: 300; line-height: 1.08; color: var(--white);
+  margin-bottom: 10px;
+}
+.welcome-title em { font-style: italic; color: var(--gold-light); }
+.welcome-sub {
+  font-size: 14px; color: rgba(255,255,255,.45);
+  font-weight: 300; line-height: 1.65; margin-bottom: 40px;
+  max-width: 380px;
+}
+.welcome-stats {
+  display: flex; gap: 32px; justify-content: center;
+  margin-bottom: 44px;
+}
+.wstat {
+  display: flex; flex-direction: column; gap: 4px; align-items: center;
+}
+.wstat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 300; color: var(--gold); line-height: 1;
+}
+.wstat-label {
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+
+/* ── NAME FORM ── */
+.name-form { width: 100%; max-width: 360px; margin: 0 auto; }
+.name-label {
+  font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px; display: block; text-align: left;
+}
+.name-input {
+  width: 100%; background: rgba(255,255,255,.06);
+  border: 1px solid rgba(184,151,106,.3);
+  border-radius: 4px; padding: 14px 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400; color: var(--white);
+  outline: none; transition: border .2s, background .2s;
+  letter-spacing: .03em;
+}
+.name-input::placeholder { color: rgba(255,255,255,.2); font-style: italic; }
+.name-input:focus {
+  border-color: var(--gold);
+  background: rgba(255,255,255,.09);
+}
+
+.btn-start {
+  margin-top: 18px; width: 100%;
+  background: var(--gold);
+  color: var(--navy);
+  border: none; border-radius: 4px;
+  padding: 16px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-start:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(184,151,106,.3);
+}
+.btn-start:active { transform: none; }
+
+/* ══════════════════════════════
+   GOOD LUCK SCREEN
+══════════════════════════════ */
+#screen-goodluck {
+  display: none; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  padding: 80px 0 40px; max-width: 520px; width: 100%;
+}
+.gl-label {
+  font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold); opacity: .7; margin-bottom: 24px;
+}
+.gl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7vw, 64px);
+  font-weight: 300; line-height: 1.1; color: var(--white); margin-bottom: 8px;
+}
+.gl-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 9vw, 76px);
+  font-weight: 600; line-height: 1.05;
+  color: var(--gold-light); font-style: italic;
+  margin-bottom: 32px;
+}
+.gl-sub {
+  font-size: 14px; color: rgba(255,255,255,.42);
+  max-width: 340px; line-height: 1.65; margin-bottom: 44px;
+}
+.btn-go {
+  background: transparent;
+  border: 1px solid rgba(184,151,106,.5);
+  border-radius: 4px;
+  padding: 14px 44px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .15s;
+}
+.btn-go:hover {
+  background: rgba(184,151,106,.12);
+  border-color: var(--gold);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* ══════════════════════════════
+   QUIZ SCREEN
+══════════════════════════════ */
+#screen-quiz {
+  display: none; flex-direction: column; align-items: center;
+  width: 100%; max-width: 680px; padding-top: 40px;
+}
+
+/* ── PROGRESS ── */
+.progress-bar-wrap {
+  width: 100%; margin-bottom: 32px;
+}
+.progress-meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 8px;
+}
+.progress-round {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500;
+}
+.progress-count {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 400; color: rgba(255,255,255,.45);
+}
+.progress-bar {
+  width: 100%; height: 3px; background: rgba(255,255,255,.1);
+  border-radius: 2px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--gold);
+  border-radius: 2px;
+  transition: width .4s ease;
+  width: 0%;
+}
+
+/* ── SCORE BADGE ── */
+.score-badge {
+  display: flex; gap: 20px; margin-bottom: 28px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(184,151,106,.15);
+  border-radius: 6px; padding: 14px 24px;
+  width: 100%;
+}
+.sb-item { display: flex; flex-direction: column; gap: 2px; }
+.sb-label {
+  font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+.sb-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; line-height: 1;
+}
+.sb-val.correct { color: #6ec49a; }
+.sb-val.wrong { color: #e07070; }
+.sb-val.neutral { color: var(--gold-light); }
+.sb-divider {
+  width: 1px; background: rgba(255,255,255,.08); margin: 0 4px;
+}
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(184,151,106,.18);
+  border-radius: 8px; padding: 36px 36px 32px;
+  width: 100%;
+  animation: fadeUp .35s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.q-category {
+  font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); opacity: .65; margin-bottom: 14px;
+}
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3.5vw, 26px);
+  font-weight: 400; line-height: 1.4; color: var(--white);
+  margin-bottom: 28px;
+}
+
+/* ── OPTIONS ── */
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 5px; padding: 14px 18px;
+  cursor: pointer; text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; color: rgba(255,255,255,.82);
+  transition: background .18s, border-color .18s, transform .12s;
+  display: flex; align-items: center; gap: 12px;
+  position: relative;
+}
+.option:hover:not(.disabled) {
+  background: rgba(184,151,106,.1);
+  border-color: rgba(184,151,106,.35);
+  transform: translateX(4px);
+}
+.option-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--gold); opacity: .6;
+  min-width: 20px; flex-shrink: 0;
+}
+.option.correct {
+  background: rgba(45,106,79,.2);
+  border-color: #6ec49a;
+  color: #b3e8cc;
+}
+.option.correct .option-letter { color: #6ec49a; opacity: 1; }
+.option.wrong {
+  background: rgba(139,32,32,.2);
+  border-color: #e07070;
+  color: #f0a0a0;
+}
+.option.wrong .option-letter { color: #e07070; opacity: 1; }
+.option.disabled { cursor: default; }
+.option-icon {
+  margin-left: auto; font-size: 16px; flex-shrink: 0;
+}
+
+/* ── FEEDBACK ── */
+.feedback {
+  margin-top: 20px;
+  border-radius: 5px; padding: 16px 20px;
+  font-size: 13.5px; line-height: 1.65;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .3s, transform .3s;
+  display: none;
+}
+.feedback.show {
+  display: block; opacity: 1; transform: none;
+}
+.feedback.fb-correct {
+  background: rgba(45,106,79,.18);
+  border: 1px solid rgba(110,196,154,.25);
+  color: #b3e8cc;
+}
+.feedback.fb-wrong {
+  background: rgba(139,32,32,.18);
+  border: 1px solid rgba(224,112,112,.25);
+  color: #f0a0a0;
+}
+.feedback strong { font-weight: 600; }
+
+/* ── NEXT BUTTON ── */
+.btn-next {
+  margin-top: 24px; align-self: flex-end;
+  background: var(--gold); color: var(--navy);
+  border: none; border-radius: 4px;
+  padding: 13px 32px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  display: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-next.visible { display: block; }
+.btn-next:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(184,151,106,.3);
+}
+
+/* ══════════════════════════════
+   ROUND RESULT SCREEN
+══════════════════════════════ */
+#screen-roundresult {
+  display: none; flex-direction: column; align-items: center;
+  text-align: center; padding: 60px 20px 40px;
+  max-width: 520px; width: 100%;
+}
+.rr-label {
+  font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.rr-score-ring {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  border: 3px solid rgba(184,151,106,.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin-bottom: 28px;
+  position: relative;
+}
+.rr-score-ring::before {
+  content: '';
+  position: absolute; inset: -3px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--gold);
+  animation: spin 1.2s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.rr-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 300; color: var(--gold); line-height: 1;
+}
+.rr-denom {
+  font-size: 12px; color: rgba(255,255,255,.3); margin-top: 2px;
+}
+.rr-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px; font-weight: 300; color: var(--white); margin-bottom: 8px;
+}
+.rr-msg {
+  font-size: 14px; color: rgba(255,255,255,.45);
+  line-height: 1.65; margin-bottom: 36px; max-width: 340px;
+}
+.rr-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn-nextround, .btn-seeall {
+  border-radius: 4px; padding: 14px 30px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  transition: all .2s;
+}
+.btn-nextround {
+  background: var(--gold); color: var(--navy); border: none;
+}
+.btn-nextround:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(184,151,106,.3);
+}
+.btn-seeall {
+  background: transparent;
+  border: 1px solid rgba(184,151,106,.4);
+  color: var(--gold);
+}
+.btn-seeall:hover {
+  background: rgba(184,151,106,.1);
+  border-color: var(--gold);
+}
+
+/* ══════════════════════════════
+   FINAL SCREEN
+══════════════════════════════ */
+#screen-final {
+  display: none; flex-direction: column; align-items: center;
+  text-align: center; padding: 60px 20px 40px;
+  max-width: 600px; width: 100%;
+}
+.final-label {
+  font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px;
+}
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7vw, 62px);
+  font-weight: 300; line-height: 1.1; color: var(--white); margin-bottom: 8px;
+}
+.final-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 8vw, 70px);
+  font-weight: 600; font-style: italic;
+  color: var(--gold-light); margin-bottom: 36px;
+}
+.final-score-row {
+  display: flex; gap: 24px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap;
+}
+.fs-item {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(184,151,106,.15);
+  border-radius: 6px; padding: 20px 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.fs-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px; font-weight: 300; line-height: 1;
+}
+.fs-n.good { color: #6ec49a; }
+.fs-n.bad  { color: #e07070; }
+.fs-n.neutral { color: var(--gold); }
+.fs-label {
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+.final-grade {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 300; color: rgba(255,255,255,.55);
+  margin-bottom: 16px; font-style: italic;
+}
+.final-msg {
+  font-size: 14px; color: rgba(255,255,255,.4);
+  line-height: 1.7; margin-bottom: 40px; max-width: 400px;
+}
+.btn-restart {
+  background: var(--gold); color: var(--navy); border: none;
+  border-radius: 4px; padding: 14px 40px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  transition: all .2s;
+}
+.btn-restart:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(184,151,106,.3);
+}
+
+/* ── round review list ── */
+.round-review {
+  width: 100%; margin-top: 32px; text-align: left;
+}
+.rr-review-title {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px; font-weight: 500;
+}
+.review-item {
+  padding: 12px 16px; border-radius: 4px; margin-bottom: 8px;
+  font-size: 13px; line-height: 1.55;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.review-item.ri-correct {
+  background: rgba(45,106,79,.12);
+  border: 1px solid rgba(110,196,154,.15);
+  color: #b3e8cc;
+}
+.review-item.ri-wrong {
+  background: rgba(139,32,32,.12);
+  border: 1px solid rgba(224,112,112,.15);
+  color: #f0a0a0;
+}
+.ri-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+/* ── Animations ── */
+@keyframes pulseGold {
+  0%,100% { box-shadow: 0 0 0 0 rgba(184,151,106,0); }
+  50% { box-shadow: 0 0 0 12px rgba(184,151,106,.08); }
+}
+.q-card { animation: fadeUp .35s ease both; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">MD Talk · Medical English</div>
+
+  <!-- ══ WELCOME ══ -->
+  <div id="screen-welcome">
+    <div class="welcome-label">Self-Study Quiz</div>
+    <h1 class="welcome-title">Medical<br/><em>Terminology 1</em></h1>
+    <p class="welcome-sub">150 perguntas divididas em 15 rodadas de 10. Teste seu domínio do vocabulário clínico essencial.</p>
+    <div class="welcome-stats">
+      <div class="wstat"><div class="wstat-n">150</div><div class="wstat-label">Perguntas</div></div>
+      <div class="wstat"><div class="wstat-n">15</div><div class="wstat-label">Rodadas</div></div>
+      <div class="wstat"><div class="wstat-n">10</div><div class="wstat-label">por rodada</div></div>
+    </div>
+    <div class="name-form">
+      <label class="name-label" for="student-name">Seu nome</label>
+      <input class="name-input" id="student-name" type="text" placeholder="Digite seu nome…" autocomplete="off" maxlength="40"/>
+      <button class="btn-start" id="btn-start">Begin →</button>
+    </div>
+  </div>
+
+  <!-- ══ GOOD LUCK ══ -->
+  <div id="screen-goodluck">
+    <div class="gl-label">Medical Terminology 1 · Quiz</div>
+    <div class="gl-title">Good luck,</div>
+    <div class="gl-name" id="gl-name-display"></div>
+    <p class="gl-sub">15 rodadas · 10 perguntas cada · Resposta imediata com explicação. Você consegue!</p>
+    <button class="btn-go" id="btn-go">Start Round 1 →</button>
+  </div>
+
+  <!-- ══ QUIZ ══ -->
+  <div id="screen-quiz">
+    <div class="progress-bar-wrap">
+      <div class="progress-meta">
+        <span class="progress-round" id="round-label">Round 1 of 15</span>
+        <span class="progress-count" id="q-counter">1 / 10</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="score-badge">
+      <div class="sb-item"><div class="sb-label">Certas</div><div class="sb-val correct" id="sb-correct">0</div></div>
+      <div class="sb-divider"></div>
+      <div class="sb-item"><div class="sb-label">Erradas</div><div class="sb-val wrong" id="sb-wrong">0</div></div>
+      <div class="sb-divider"></div>
+      <div class="sb-item"><div class="sb-label">Total Acertos</div><div class="sb-val neutral" id="sb-total">0 / 150</div></div>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-category" id="q-category"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options-wrap"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <button class="btn-next" id="btn-next">Next Question →</button>
+  </div>
+
+  <!-- ══ ROUND RESULT ══ -->
+  <div id="screen-roundresult">
+    <div class="rr-label" id="rr-round-label">Round 1 Complete</div>
+    <div class="rr-score-ring">
+      <div class="rr-n" id="rr-score-n">0</div>
+      <div class="rr-denom">de 10</div>
+    </div>
+    <div class="rr-title" id="rr-title">Well done!</div>
+    <p class="rr-msg" id="rr-msg"></p>
+    <div class="round-review" id="round-review-list"></div>
+    <div class="rr-btns" style="margin-top:24px">
+      <button class="btn-nextround" id="btn-nextround">Next Round →</button>
+    </div>
+  </div>
+
+  <!-- ══ FINAL ══ -->
+  <div id="screen-final">
+    <div class="final-label">Quiz Completo · MD Talk</div>
+    <div class="final-title">Parabéns,</div>
+    <div class="final-name" id="final-name-display"></div>
+    <div class="final-score-row">
+      <div class="fs-item"><div class="fs-n good" id="fs-correct">0</div><div class="fs-label">Certas</div></div>
+      <div class="fs-item"><div class="fs-n bad" id="fs-wrong">0</div><div class="fs-label">Erradas</div></div>
+      <div class="fs-item"><div class="fs-n neutral" id="fs-pct">0%</div><div class="fs-label">Aproveitamento</div></div>
+    </div>
+    <div class="final-grade" id="final-grade"></div>
+    <p class="final-msg" id="final-msg"></p>
+    <button class="btn-restart" id="btn-restart">Restart Quiz →</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//   ALL 150 QUESTIONS — 15 ROUNDS × 10
+// ══════════════════════════════════════════════════════════
+const ALL_QUESTIONS = [
+
+// ── ROUND 1: Settings & Prepositions ──
+{ cat:"Hospital Settings", q:"Where are patients who have been admitted and are staying overnight?", opts:["Outpatient Unit","Inpatient Unit","Step-Down Unit","OR"], ans:1, exp:"Pacientes internados ficam no <strong>Inpatient Unit</strong> (enfermaria). <em>Outpatient</em> é ambulatório — sem internação." },
+{ cat:"Preposições", q:"Complete: 'I work ___ the hospital every morning.'", opts:["in","on","at","inside"], ans:2, exp:"Profissionais e visitantes usam <strong>at the hospital</strong>. <em>In the hospital</em> = paciente internado." },
+{ cat:"Preposições", q:"The patient has been ___ the hospital for 5 days.", opts:["at","on","into","in"], ans:3, exp:"Pacientes internados estão <strong>in the hospital</strong>. Profissionais estão <em>at the hospital</em>." },
+{ cat:"Hospital Settings", q:"What does ICU stand for?", opts:["Internal Care Unit","Intensive Care Unit","Integrated Clinical Unit","Immediate Care Unit"], ans:1, exp:"<strong>ICU = Intensive Care Unit</strong> — UTI. Há variações: MICU (Medical), SICU (Surgical), NICU (Neonatal)." },
+{ cat:"Hospital Settings", q:"What is the American English term for 'centro cirúrgico'?", opts:["Theatre","Operating Room (OR)","Surgical Bay","Procedure Suite"], ans:1, exp:"Nos EUA: <strong>Operating Room (OR)</strong>. No Reino Unido: <em>Operating Theatre</em>." },
+{ cat:"Hospital Settings", q:"'The patient was stepped down to the PCU.' PCU means:", opts:["Palliative Care Unit","Progressive/Post-acute Care Unit","Primary Clinical Unit","Patient Control Unit"], ans:1, exp:"<strong>PCU = Progressive Care Unit</strong> — unidade semi-intensiva entre UTI e enfermaria." },
+{ cat:"Hospital Settings", q:"A nurse says: 'Dr. Porto is on the floor.' What does this mean?", opts:["She is in the OR","She is in the ICU","She is in the ward / inpatient unit","She is in the ER"], ans:2, exp:"<strong>The floor</strong> = a enfermaria / ala de internação. É o termo informal para <em>inpatient unit</em>." },
+{ cat:"Hospital Settings", q:"Which abbreviation is preferred in academic / formal medical writing for 'pronto-socorro'?", opts:["ER","ED","EU","EP"], ans:1, exp:"<strong>ED = Emergency Department</strong> é o termo formal e acadêmico preferido. ER (Emergency Room) é informal e popular." },
+{ cat:"Hospital Settings", q:"An open area with multiple beds in an ICU or ER is called a:", opts:["Suite","Chamber","Bay","Booth"], ans:2, exp:"<strong>Bay</strong> = área aberta com múltiplos leitos. Ex: <em>'Bed 3 in Bay B.'</em>" },
+{ cat:"Hospital Settings", q:"In the UK, the most senior hospital doctor is called a:", opts:["Attending","Fellow","Consultant","Senior Resident"], ans:2, exp:"No sistema britânico, <strong>Consultant</strong> é o título do médico mais sênior do hospital. Nos EUA, o equivalente é <em>Attending</em>." },
+
+// ── ROUND 2: Titles ──
+{ cat:"Títulos Profissionais", q:"Which is correct when writing a physician's name in a formal document?", opts:["Dr. Maria Porto, MD","Maria Porto, MD","Dr. MD Maria Porto","Dr. Maria Porto"], ans:1, exp:"<strong>Maria Porto, MD</strong> — o correto é sobrenome + MD após o nome. Nunca combine Dr. com MD, pois é redundante." },
+{ cat:"Títulos Profissionais", q:"Who is the 'attending' in an American hospital?", opts:["The intern","The most senior nurse","The physician legally responsible for the patient","The hospital administrator"], ans:2, exp:"<strong>Attending</strong> = o médico sênior legalmente responsável pelo paciente. Equivale ao médico assistente responsável no Brasil." },
+{ cat:"Títulos Profissionais", q:"A 'fellow' in American medical training is:", opts:["A first-year resident","A physician completing subspecialty training after residency","A medical student","A nurse practitioner"], ans:1, exp:"<strong>Fellow</strong> = médico em treinamento de subespecialidade após a residência. Ex: <em>'She's a cardiology fellow.'</em>" },
+{ cat:"Títulos Profissionais", q:"In formal/written medical communication, which word should you use for 'médico'?", opts:["Doctor","Physician","Medic","Practitioner"], ans:1, exp:"<strong>Physician</strong> é o termo formal e escrito para médico (MD). <em>Doctor</em> é coloquial e pode referir-se a PhDs também." },
+{ cat:"Títulos Profissionais", q:"'We consulted nephrology.' In American English, this means:", opts:["We called the nephrology department","We asked a nephrology specialist for their opinion","We transferred the patient to nephrology","We read a nephrology textbook"], ans:1, exp:"<strong>Consult</strong> = solicitar consultoria de especialista. <em>'We consulted nephrology for AKI management.'</em>" },
+{ cat:"Títulos Profissionais", q:"What is an 'intern' in the US medical system?", opts:["A medical student","A first-year resident","A fellow","A nurse in training"], ans:1, exp:"<strong>Intern</strong> = médico no primeiro ano de residência no sistema americano. Não confundir com <em>internship</em> = estágio." },
+{ cat:"Títulos Profissionais", q:"In British medicine, being called 'Mr.' instead of 'Dr.' as a surgeon is:", opts:["An insult","A mistake","A traditional mark of seniority","Reserved for foreign doctors"], ans:2, exp:"No Reino Unido, cirurgiões seniores são chamados de <strong>Mr.</strong> — é uma tradição de prestígio, não um rebaixamento." },
+{ cat:"Títulos Profissionais", q:"An NP in an American hospital is:", opts:["Night Physician","Nurse Practitioner","Neurology Professor","Neonatal Provider"], ans:1, exp:"<strong>NP = Nurse Practitioner</strong> — profissional de enfermagem de nível avançado que pode prescrever medicamentos." },
+{ cat:"Títulos Profissionais", q:"Which statement is correct?", opts:["The doctor performed the surgery on the patient","The patient performed the surgery","The surgery was performed to the patient","The attending done the surgery"], ans:0, exp:"<strong>The doctor/surgeon performed the surgery</strong>. Quem <em>performs</em> é o médico. O paciente <em>undergoes</em> a cirurgia." },
+{ cat:"Títulos Profissionais", q:"'Attending' refers to:", opts:["A role / function in the hierarchy","A formal title like Dr.","A synonym for surgeon","The same as 'resident'"], ans:0, exp:"<strong>Attending</strong> é um papel hierárquico — o médico responsável de plantão. Pode haver vários attendings em diferentes serviços." },
+
+// ── ROUND 3: Attend, Round, Test, Exam ──
+{ cat:"Diferenças-Chave", q:"'I attended my English class today.' What does 'attended' mean here?", opts:["I taught the class","I was present at the class","I took care of the students","I cancelled the class"], ans:1, exp:"<strong>Attend</strong> (sem <em>to</em>) = comparecer, estar presente. <em>Attend to</em> = atender ao paciente." },
+{ cat:"Diferenças-Chave", q:"Which sentence is correct in a clinical context?", opts:["I attended 10 patients today","I attend to 10 inpatients during my round","I attended to 10 inpatients during my morning round","I attend 10 patients in my office"], ans:2, exp:"<strong>Attend to</strong> = atender clinicamente. Sempre com a preposição <em>to</em> quando se refere a pacientes." },
+{ cat:"Diferenças-Chave", q:"'I'm making rounds now.' This means:", opts:["I'm operating","I'm doing a lab test","I'm visiting inpatients in the ward","I'm working in the ER"], ans:2, exp:"<strong>Making rounds</strong> = fazendo visita aos pacientes internados. Também: <em>be on rounds</em> / <em>round on patients</em>." },
+{ cat:"Diferenças-Chave", q:"A physician orders a 'blood test.' What is this?", opts:["A physical exam","A laboratory analysis","A medication","A vital sign check"], ans:1, exp:"<strong>Test</strong> = exame laboratorial ou de imagem. <em>Exam</em> = exame físico. <em>'I ran a blood test'</em> / <em>'I ordered lab work.'</em>" },
+{ cat:"Diferenças-Chave", q:"'The neurological exam was unremarkable.' This means:", opts:["The exam was forgotten","The neurological physical examination showed no abnormalities","The lab test was negative","The imaging was normal"], ans:1, exp:"<strong>Exam</strong> = exame físico. <em>Unremarkable</em> = dentro da normalidade, sem achados. É um termo clínico comum." },
+{ cat:"Diferenças-Chave", q:"Choose the correct sentence:", opts:["I ordered a blood exam","I ordered a blood test","I ordered a blood physical","I examined the blood"], ans:1, exp:"<strong>'I ordered a blood test'</strong> — o correto. <em>Exam</em> é reservado para exame físico. Para exames laboratoriais: <em>test, lab work, labs.</em>" },
+{ cat:"Diferenças-Chave", q:"'I'm rounding on my patients.' This is which construction?", opts:["Make rounds","Be on rounds","Round on patients","Do rounds"], ans:2, exp:"<strong>Round on patients</strong> = verbo <em>round</em> usado com preposição <em>on</em>. É a construção mais moderna e usada em residências americanas." },
+{ cat:"Diferenças-Chave", q:"Which sentence describes a physical examination?", opts:["I ran labs on the patient","I ordered a CT scan","On exam, the abdomen was soft","I checked the blood test results"], ans:2, exp:"<strong>On exam</strong> = durante o exame físico. <em>'On exam, the abdomen was soft and non-tender.'</em>" },
+{ cat:"Diferenças-Chave", q:"'Let me run some labs.' This means:", opts:["Let me order some lab tests","Let me perform a physical exam","Let me check the vital signs","Let me review the imaging"], ans:0, exp:"<strong>Run labs / run some labs</strong> = pedir/realizar exames laboratoriais. É a versão coloquial de <em>'order lab work.'</em>" },
+{ cat:"Diferenças-Chave", q:"A doctor says: 'She's on rounds.' What is happening?", opts:["She is in surgery","She is visiting inpatients","She is in the ER","She is in a meeting"], ans:1, exp:"<strong>Be on rounds</strong> = estar fazendo visita aos pacientes internados. Não disponível para atender chamados no momento." },
+
+// ── ROUND 4: Assess, Evaluate, Care, Order ──
+{ cat:"Diferenças-Chave", q:"'I assessed the patient's abdomen.' This means:", opts:["I evaluated treatment options for the abdomen","I performed a physical examination of the abdomen","I ordered an abdominal CT","I reviewed abdominal lab results"], ans:1, exp:"<strong>Assess</strong> = avaliar fisicamente, examinar diretamente. <em>Evaluate</em> = analisar dados, opções, resultados." },
+{ cat:"Diferenças-Chave", q:"'We evaluated the treatment options.' Which word fits best here?", opts:["assessed","examined","evaluated","checked"], ans:2, exp:"<strong>Evaluate</strong> = analisar opções, riscos, benefícios, resultados. Não envolve toque ou exame físico." },
+{ cat:"Diferenças-Chave", q:"'We care for our patients.' The use of 'care for' here means:", opts:["We take care of them personally at home","We professionally provide medical care for them","We are emotionally attached to them","We worry about them"], ans:1, exp:"<strong>Care for</strong> = prestar cuidado profissional. <em>Take care of</em> é mais informal e usado para contextos pessoais." },
+{ cat:"Diferenças-Chave", q:"'I can order a CT scan.' Who says this?", opts:["The patient","The nurse","The physician","The lab technician"], ans:2, exp:"<strong>Order</strong> = solicitação médica de exame, medicamento ou procedimento. É sempre o médico quem <em>orders</em>." },
+{ cat:"Diferenças-Chave", q:"'The patient demanded a change in diet.' What does 'demanded' imply?", opts:["The patient politely requested","The patient required clinically","The patient insisted with emotional pressure","The patient was prescribed a diet"], ans:2, exp:"<strong>Demand</strong> implica que o paciente exigiu de forma impositiva, com certa pressão emocional. Diferente de <em>request</em> (pedir) ou <em>require</em> (necessitar)." },
+{ cat:"Diferenças-Chave", q:"'The patient requires further lab work.' This means:", opts:["The patient insists on more tests","There is a clinical need for more tests","The patient ordered more tests","The doctor requested more tests"], ans:1, exp:"<strong>Require</strong> = necessidade clínica, sem agência pessoal. A situação clínica exige — não é desejo nem ordem." },
+{ cat:"Diferenças-Chave", q:"'I requested the nurse to measure the patient's temperature again.' Who made this request?", opts:["The patient","The physician to a nurse","The nurse to the doctor","The lab technician"], ans:1, exp:"<strong>Request</strong> = solicitação colaborativa entre colegas. O médico pediu à enfermagem — diferente de <em>order</em> (solicitação formal de exame)." },
+{ cat:"Diferenças-Chave", q:"Which sentence is incorrect?", opts:["The patient requires antibiotics","The patient demanded to speak with the attending","The patient ordered a CT scan","The patient requested a second opinion"], ans:2, exp:"Pacientes <strong>não</strong> podem <em>order</em> exames — isso é responsabilidade do médico. O correto seria <em>'The patient requested a CT scan.'</em>" },
+{ cat:"Diferenças-Chave", q:"'Take care of' vs 'care for' — which is professional?", opts:["Take care of","Care for","Both are equal","Neither is correct"], ans:1, exp:"<strong>Care for</strong> é o termo profissional: <em>'We care for critically ill patients.'</em> <em>Take care of</em> é mais informal e pessoal." },
+{ cat:"Diferenças-Chave", q:"'I attended to 10 outpatients in my office today.' The word 'outpatients' means:", opts:["Patients in the ICU","Patients admitted overnight","Patients seen without hospital admission","Patients transferred to another unit"], ans:2, exp:"<strong>Outpatients</strong> = pacientes atendidos sem internação, em ambulatório ou consultório. Oposto de <em>inpatients</em>." },
+
+// ── ROUND 5: Verbs — Perform, Undergo, Refer ──
+{ cat:"Verbos Clínicos", q:"'The surgeon performed 3 surgeries.' Who performed the surgeries?", opts:["The patient","The nurse","The surgeon","The anesthesiologist"], ans:2, exp:"<strong>Perform</strong> = executar um procedimento. O sujeito é sempre quem realiza tecnicamente: cirurgião, médico." },
+{ cat:"Verbos Clínicos", q:"Which sentence correctly describes the patient's perspective?", opts:["The patient performed a biopsy","The patient underwent a biopsy","The patient carried out a biopsy","The patient executed a biopsy"], ans:1, exp:"<strong>Undergo</strong> = ser submetido a (sem agência). Pacientes <em>undergo</em> procedimentos; médicos <em>perform</em> them." },
+{ cat:"Verbos Clínicos", q:"'A new clinical trial is being ___.' Choose the best verb:", opts:["undergone","performed","carried out","submitted to"], ans:2, exp:"<strong>Carry out</strong> = realizar (mais amplo). Usado para estudos, pesquisas, testes: <em>'The trial is being carried out.'</em>" },
+{ cat:"Verbos Clínicos", q:"'The patient went through 3 cycles of chemotherapy.' What does this mean?", opts:["The patient administered chemo","The patient received 3 chemo cycles","The patient refused chemo","The patient prescribed chemo"], ans:1, exp:"<strong>Go through</strong> = passar por, ser submetido a. É mais coloquial que <em>undergo</em> mas tem o mesmo significado." },
+{ cat:"Verbos Clínicos", q:"'I referred the patient to a cardiologist.' This means:", opts:["I consulted with a cardiologist myself","I sent the patient to a cardiologist for follow-up","I discharged the patient from cardiology","I admitted the patient to the cardiac ICU"], ans:1, exp:"<strong>Refer</strong> = encaminhar o paciente para outro especialista ou serviço. <em>'She was referred to oncology.'</em>" },
+{ cat:"Verbos Clínicos", q:"'The nurse administered the IV antibiotic.' Who gave the antibiotic?", opts:["The physician","The pharmacist","The nurse","The patient"], ans:2, exp:"<strong>Administer</strong> = administrar/aplicar o medicamento — papel da enfermagem. O médico <em>prescribes</em>; a enfermagem <em>administers</em>." },
+{ cat:"Verbos Clínicos", q:"'We need to rule out a pulmonary embolism.' This means:", opts:["We need to confirm the embolism","We need to exclude the embolism as a diagnosis","We need to treat the embolism","We need to document the embolism"], ans:1, exp:"<strong>Rule out</strong> = excluir um diagnóstico. <em>'The CT ruled out an intracranial hemorrhage.'</em>" },
+{ cat:"Verbos Clínicos", q:"'The patient will follow up in two weeks.' This means:", opts:["The patient will be discharged in two weeks","The patient has an appointment in two weeks","The patient will be transferred in two weeks","The patient will be admitted again"], ans:1, exp:"<strong>Follow up</strong> = retorno / acompanhamento. <em>'Follow up with labs in 48 hours.'</em>" },
+{ cat:"Verbos Clínicos", q:"'She was admitted through the ED.' What happened?", opts:["She was discharged from the ED","She was transferred to another hospital","She was hospitalized via the emergency department","She was seen as an outpatient"], ans:2, exp:"<strong>Admit</strong> = internar. A paciente foi internada através do pronto-socorro." },
+{ cat:"Verbos Clínicos", q:"Which sentence correctly uses 'prescribe'?", opts:["The nurse prescribed the medication","I prescribed metformin 500mg twice a day","The patient prescribed himself antibiotics","The pharmacist prescribed the dose"], ans:1, exp:"<strong>Prescribe</strong> = prescrever — sempre o médico. <em>'I prescribed metformin 500mg BID.'</em> Apenas médicos (e NPs/PAs em alguns contextos) prescrevem." },
+
+// ── ROUND 6: Increase, Levels, Lab Values ──
+{ cat:"Verbos de Mudança", q:"'Her temperature rose to 39°C.' The verb 'rose' is:", opts:["Transitive — needs an object","Intransitive — no object needed","Passive voice","An adjective"], ans:1, exp:"<strong>Rise</strong> é intransitivo — não precisa de objeto. <em>'The temperature rose.'</em> Cf. <em>raise</em> que precisa de objeto: <em>'Fever raises HR.'</em>" },
+{ cat:"Verbos de Mudança", q:"'We raised the dose of metoprolol.' The verb 'raised' here is:", opts:["Intransitive","Transitive — has an object","A synonym for 'rose'","Passive voice"], ans:1, exp:"<strong>Raise</strong> é transitivo — precisa de objeto. <em>'We raised the dose'</em> — 'the dose' é o objeto. Sem objeto, use <em>rise</em>." },
+{ cat:"Verbos de Mudança", q:"In clinical writing, which word is MOST commonly used to describe abnormal lab values?", opts:["Raised","Risen","Elevated","Upped"], ans:2, exp:"<strong>Elevated</strong> (adjetivo) é o mais usado em texto clínico: <em>'elevated creatinine, elevated troponin, elevated BP.'</em>" },
+{ cat:"Verbos de Mudança", q:"'Her BP dropped to 80/50.' The word 'dropped' implies:", opts:["A gradual decrease","A sudden, acute fall","A slight improvement","A planned reduction"], ans:1, exp:"<strong>Drop</strong> = queda abrupta e geralmente preocupante. <em>'Sats dropped to 88%.'</em> Para quedas graduais, use <em>decrease</em> ou <em>fall</em>." },
+{ cat:"Verbos de Mudança", q:"'Renal function declined progressively.' This is best described as:", opts:["An acute sudden drop","A gradual worsening over time","An improvement","A fluctuation"], ans:1, exp:"<strong>Decline</strong> = deterioração progressiva. Frequentemente usado para função orgânica: <em>'Renal function declined over 3 months.'</em>" },
+{ cat:"Lab Language", q:"'Sodium level, creatinine level, troponin level.' The word 'level' refers to:", opts:["Cell count","Concentration of a substance in blood","Blood pressure reading","Physical examination finding"], ans:1, exp:"<strong>Level</strong> = concentração de uma substância no sangue. <em>Count</em> = número de células (WBC count, platelet count)." },
+{ cat:"Lab Language", q:"'The platelet count dropped to 80,000.' The word 'count' means:", opts:["Concentration","Number of cells","Blood level","Lab result in general"], ans:1, exp:"<strong>Count</strong> = número de células. <em>Platelet count, WBC count, red cell count.</em> Para substâncias, use <em>level</em>." },
+{ cat:"Verbos de Mudança", q:"'This drug enhances immune response.' 'Enhance' here means:", opts:["It improves something that was bad","It amplifies a quality already present","It reduces immune response","It replaces immune response"], ans:1, exp:"<strong>Enhance</strong> = amplificar algo que já existe. Nunca use para recuperar um estado ruim. <em>'The contrast enhances visualization.'</em>" },
+{ cat:"Verbos de Mudança", q:"Which sentence is INCORRECT?", opts:["The patient's condition improved","Her hemoglobin level decreased","The patient's condition enhanced","His platelet count dropped"], ans:2, exp:"<strong>'The patient's condition enhanced'</strong> é incorreto. <em>Enhance</em> não se usa para melhora clínica. O correto é <strong><em>improved</em></strong>." },
+{ cat:"Verbos de Mudança", q:"'The patient should get better within a week.' In what register is this sentence?", opts:["Formal — for medical records","Informal — to speak with the patient","Technical — for journal articles","Academic — for conferences"], ans:1, exp:"<strong>Get better</strong> é informal — ideal para falar com o paciente. No prontuário e apresentações, use <strong><em>improve</em></strong>: <em>'The condition is expected to improve.'</em>" },
+
+// ── ROUND 7: Pain Vocabulary ──
+{ cat:"Pain", q:"'She has pain in her chest.' The word 'pain' here is:", opts:["A verb","A noun","An adjective","An adverb"], ans:1, exp:"<strong>Pain</strong> = substantivo. <em>'She has pain' / 'The pain is sharp.'</em> Para verbo, use <em>hurt</em>: <em>'It hurts.'</em>" },
+{ cat:"Pain", q:"'Where does it hurt?' The word 'hurt' here is:", opts:["A noun","An adjective","A verb","An adverb"], ans:2, exp:"<strong>Hurt</strong> = verbo que significa 'doer'. <em>'It hurts when I breathe.'</em> Não use <em>pain</em> como verbo em inglês clínico moderno." },
+{ cat:"Pain", q:"'My throat is sore.' This best describes:", opts:["Sharp stabbing pain","General sensitivity, inflammation or discomfort","Throbbing deep pain","Radiating pain"], ans:1, exp:"<strong>Sore</strong> = adjetivo que descreve sensibilidade local, inflamação, dor difusa: <em>'sore throat, sore muscles.'</em>" },
+{ cat:"Pain", q:"'She complained of a burning sensation in the epigastric region.' This is most consistent with:", opts:["Pleuritic pain","Neuropathic radiculopathy","Heartburn / gastroesophageal reflux","Musculoskeletal pain"], ans:2, exp:"<strong>Burning sensation</strong> no epigástrio é clássico de <em>heartburn</em> (pirose/DRGE). <em>'The patient complained of a burning sensation consistent with heartburn.'</em>" },
+{ cat:"Pain", q:"'Tingling in the left arm.' In English, 'tingling' means:", opts:["Burning","Throbbing","Formigamento / pins and needles","Cramping"], ans:2, exp:"<strong>Tingling</strong> = formigamento. <em>'People believe tingling in the left arm signals a heart attack.'</em>" },
+{ cat:"Pain", q:"On the pain scale, what is the correct English term for 'moderado'?", opts:["Medium","Mild","Moderate","Intermediary"], ans:2, exp:"<strong>Moderate</strong> (4-6/10). Erros comuns: <s>medium</s>, <s>middle</s>. Escala: mild (1-3), moderate (4-6), severe (7-9), excruciating (10)." },
+{ cat:"Pain", q:"'A stabbing pain in the chest.' This type of pain is best described as:", opts:["Diffuse aching","Sharp, like a knife wound","Throbbing pulsatile","Burning surface pain"], ans:1, exp:"<strong>Stabbing pain</strong> = dor em facada — aguda, penetrante. <em>'She described a stabbing pain in the left side of her chest.'</em>" },
+{ cat:"Pain", q:"'Referred pain' means:", opts:["Pain that is very severe","Pain felt at a location different from its source","Pain that the patient refers to on the scale","Radiating pain going down an arm"], ans:1, exp:"<strong>Referred pain</strong> = dor referida — sentida em local diferente da origem. Ex: dor no ombro por irritação diafragmática." },
+{ cat:"Pain", q:"'Throbbing headache.' The word 'throbbing' means:", opts:["Constant dull pressure","Pulsatile, rhythmic pain","Sharp stabbing","Burning sensation"], ans:1, exp:"<strong>Throbbing</strong> = pulsátil, que pulsa no ritmo cardíaco. <em>'She reported a throbbing headache since this morning.'</em>" },
+{ cat:"Pain", q:"How do you correctly ask a patient about pain intensity in English?", opts:["How much is your pain from 1 to 10?","How would you grade your pain on a scale of 1 to 10?","What is your pain number today?","Tell me your pain."], ans:1, exp:"<strong>'How would you grade your pain on a scale of 1 to 10?'</strong> Também correto: <em>'How would you rate your pain?'</em>" },
+
+// ── ROUND 8: Vital Signs ──
+{ cat:"Sinais Vitais", q:"'Vital signs' in everyday clinical speech is commonly called:", opts:["Life signs","Body signs","Vitals","Clinical parameters"], ans:2, exp:"<strong>Vitals</strong> é o termo coloquial universal para <em>vital signs</em>. <em>'Let me check her vitals.'</em>" },
+{ cat:"Sinais Vitais", q:"How do you say '117 × 78' (blood pressure) in English?", opts:["One seventeen times seventy-eight","One hundred seventeen and seventy-eight","One seventeen over seventy-eight","Eleven seven slash seventy-eight"], ans:2, exp:"<strong>'One seventeen over seventy-eight'</strong> — BP is always read as [systolic] over [diastolic]." },
+{ cat:"Sinais Vitais", q:"'On gauging her sats, they were 98%.' What are 'sats'?", opts:["Blood pressure","Temperature","Oxygen saturation","Heart rate"], ans:2, exp:"<strong>Sats</strong> = oxygen saturation (SpO2). <em>'On gauging her sats, they were ninety-eight percent.'</em>" },
+{ cat:"Sinais Vitais", q:"Which verb is MOST formal / clinical for 'aferir' vital signs?", opts:["Take","Check","Measure","See"], ans:2, exp:"<strong>Measure</strong> é o mais formal e correto. <em>Take</em> é coloquial/enfermagem. <em>Check</em> é intermediário. <em>Monitor</em> = observação contínua." },
+{ cat:"Sinais Vitais", q:"How do you say '37.8°C' in English?", opts:["Thirty-seven comma eight","Thirty seven point eight Celsius","Thirty-seven and eight degrees","Thirty-seven eight Celsius"], ans:1, exp:"<strong>'Thirty-seven point eight Celsius'</strong> — use <em>point</em> para o decimal. Nunca use <em>comma</em> em inglês para decimais." },
+{ cat:"Sinais Vitais", q:"'HR is 125 bpm.' How do you read this aloud?", opts:["One twenty-five beats per minute","One hundred and twenty-five","Twelve five BPM","One-two-five per minute"], ans:0, exp:"<strong>'One twenty-five beats per minute'</strong> — ou informalmente: <em>'HR is one twenty-five.'</em>" },
+{ cat:"Sinais Vitais", q:"'The patient's HR is being monitored continuously.' 'Monitor' implies:", opts:["A one-time measurement","Ongoing, continuous observation","A daily check","An ordered lab test"], ans:1, exp:"<strong>Monitor</strong> = observação contínua. Diferente de <em>measure</em> (uma aferição pontual) ou <em>check</em> (verificação periódica)." },
+{ cat:"Sinais Vitais", q:"'On checking upon her vitals, I noted the fever.' This construction is most appropriate in:", opts:["Patient conversation","Clinical presentation / ward rounds","Casual conversation with a colleague","Social media"], ans:1, exp:"<strong>'On checking upon her vitals'</strong> é uma construção formal e elegante, muito usada em apresentações de caso e rounds." },
+{ cat:"Sinais Vitais", q:"The correct way to read '98%' oxygen saturation is:", opts:["Ninety eight per cent","Nine eight percent","Nine-ty percent","Zero point ninety-eight"], ans:0, exp:"<strong>'Ninety-eight percent'</strong> — ou <em>'Sats are ninety-eight.'</em> O símbolo % se lê <em>percent</em> em inglês." },
+{ cat:"Sinais Vitais", q:"In the clinical sentence: 'Concerning her heart rate, it was elevated.' The word 'elevated' means:", opts:["Normal","Low","Above normal","Very low"], ans:2, exp:"<strong>Elevated</strong> = acima do normal. É o adjetivo padrão para valores altos em textos clínicos. <em>'Elevated troponin, elevated creatinine, elevated HR.'</em>" },
+
+// ── ROUND 9: Numbers & Dates ──
+{ cat:"Números", q:"In English, how is 37.8 read?", opts:["Thirty-seven comma eight","Thirty-seven point eight","Three seven eight","Thirty and seven point eight"], ans:1, exp:"Em inglês, decimais usam <strong>point</strong>, nunca <em>comma</em>. <em>'Thirty-seven point eight.'</em>" },
+{ cat:"Números", q:"What is the stress difference between 'sixteen' and 'sixty'?", opts:["No difference","Sixteen: SIX-teen (stress on SIX). Sixty: six-TY (stress on TY)","Sixteen: six-TEEN (stress on TEEN). Sixty: SIX-ty (stress on SIX)","Both stress the first syllable"], ans:2, exp:"<strong>Sixteen: six-TEEN</strong> / <strong>Sixty: SIX-ty</strong>. Em fala rápida essa distinção pode ser difícil — sempre confirme números críticos em contexto clínico." },
+{ cat:"Números", q:"A patient's dose is 0.5mg. How should you say this?", opts:["Point five milligrams","Half a milligram","Zero point five milligrams","Five tenths milligrams"], ans:2, exp:"Sempre <strong>'zero point five milligrams'</strong> — nunca apenas <em>'point five'</em>. O zero antes do decimal é obrigatório por segurança do paciente." },
+{ cat:"Números", q:"In the US, how is the date March 24th, 2026 written?", opts:["24/03/2026","2026-03-24","03/24/2026","24-March-2026"], ans:2, exp:"Nos EUA: <strong>MM/DD/YYYY</strong> → 03/24/2026. No UK é DD/MM/YYYY. Em contextos internacionais, escreva o mês por extenso." },
+{ cat:"Números", q:"'05/06/2026' — in the US this date is:", opts:["June 5th","May 6th","May 5th","June 6th"], ans:0, exp:"No sistema americano (MM/DD): <strong>05/06 = May 6th</strong>. Cuidado: no UK seria 5 de junho. Por isso, em contextos internacionais, escreva o mês por extenso." },
+{ cat:"Números", q:"How do you say 'hemoglobin 9.8 g/dL' in English?", opts:["Nine comma eight grams per deciliter","Nine point eight grams per deciliter","Nine eight grams by deciliter","Ninety-eight grams per deciliter"], ans:1, exp:"<strong>'Nine point eight grams per deciliter'</strong> — <em>point</em> para decimal, <em>per</em> para 'por'." },
+{ cat:"Números", q:"To confirm a critical number in clinical communication, you should say:", opts:["Just repeat the number louder","Ask the patient to write it","'That's sixty — six-zero?' to verify","Nothing — assume they understood"], ans:2, exp:"<strong>'That's sixty — six-zero?'</strong> Confirmação de números é uma prática de segurança do paciente. Falantes nativos fazem isso rotineiramente." },
+{ cat:"Números", q:"'19' is nineteen. '90' is ninety. Which pronunciation is correct for 19?", opts:["NINE-teen","nine-TEEN","NINE-ty","nine-TY"], ans:1, exp:"<strong>Nineteen: nine-TEEN</strong> — o stress cai na segunda sílaba. <em>Ninety: NINE-ty</em> — stress na primeira." },
+{ cat:"Números", q:"The patient takes '500mg twice a day.' How do you read this?", opts:["Five hundred milligrams, two times","Five hundred milligrams twice a day","500 mg BID","Five zero zero milligrams two daily"], ans:1, exp:"<strong>'Five hundred milligrams twice a day'</strong> — clara, formal e correta. <em>BID</em> é a abreviatura equivalente em prescrição." },
+{ cat:"Números", q:"In medical records (EMR), dates are often written as:", opts:["MM/DD/YY","DD/MM/YY","YYYY-MM-DD (ISO format)","MonthName Day Year"], ans:2, exp:"No EMR e sistemas internacionais, o formato padrão é <strong>ISO 8601: YYYY-MM-DD</strong>. Ex: 2026-03-24." },
+
+// ── ROUND 10: History Taking ──
+{ cat:"Anamnese", q:"Which is the MOST natural opening question in American English ambulatory care?", opts:["What is your problem?","What brings you in today?","Tell me your symptoms.","Why are you here?"], ans:1, exp:"<strong>'What brings you in today?'</strong> é a abertura mais natural e centrada no paciente em contexto ambulatorial americano." },
+{ cat:"Anamnese", q:"'Is it constant, or does it come and go?' This question assesses:", opts:["Pain intensity","Pain location","Onset pattern — continuous vs. intermittent","Aggravating factors"], ans:2, exp:"<strong>Constant vs. intermittent</strong> — padrão temporal da dor. <em>'Does it come and go?'</em> = dor intermitente." },
+{ cat:"Anamnese", q:"'Did it start suddenly or gradually?' This is asking about:", opts:["Pain quality","Onset — acute vs. insidious","Severity","Relieving factors"], ans:1, exp:"<strong>Onset</strong> — início abrupto (<em>sudden</em>) vs. início insidioso (<em>gradual</em>). Crucial para diagnóstico diferencial." },
+{ cat:"Anamnese", q:"'What makes it worse?' is asking about:", opts:["Relieving factors","Aggravating factors","Onset","Duration"], ans:1, exp:"<strong>Aggravating factors</strong> = o que piora o sintoma. <em>'What makes it better?'</em> = relieving factors." },
+{ cat:"Anamnese", q:"'Does it wake you up at night?' This question is clinically significant because:", opts:["It shows the pain is mild","Nocturnal pain can indicate serious or inflammatory pathology","It helps determine if the patient sleeps well","It assesses drug side effects"], ans:1, exp:"<strong>Dor noturna</strong> que acorda o paciente é um <em>red flag</em> — pode indicar patologia inflamatória, neoplásica ou visceral séria." },
+{ cat:"Anamnese", q:"'Are you currently on any medications?' The phrase 'on any medications' means:", opts:["Have you ever used medications?","Are you taking medications right now?","Are you allergic to medications?","Did you stop medications?"], ans:1, exp:"<strong>'Be on medications'</strong> = estar tomando medicamentos atualmente. <em>'Are you on any meds?'</em> é a versão informal." },
+{ cat:"Anamnese", q:"'Do you have any known drug allergies?' The word 'known' here means:", opts:["Diagnosed by a doctor","The patient is aware of","Documented in a hospital","Tested in a lab"], ans:1, exp:"<strong>Known allergies</strong> = alergias das quais o paciente tem conhecimento. É uma pergunta padrão em qualquer anamnese clínica." },
+{ cat:"Anamnese", q:"'She denied any nausea or vomiting.' This clinical phrase means:", opts:["She was embarrassed to admit it","She reported having nausea and vomiting","She reported NO nausea or vomiting","She was unsure about her symptoms"], ans:2, exp:"<strong>'Denied'</strong> em contexto clínico = reportou a ausência de. <em>'The patient denied fever, chills, or weight loss.'</em>" },
+{ cat:"Anamnese", q:"'Is there a family history of heart disease?' This is part of:", opts:["Social history","Past medical history","Review of systems","Family history"], ans:3, exp:"Perguntas sobre condições em familiares fazem parte da <strong>Family History (FH)</strong> — antecedentes familiares." },
+{ cat:"Anamnese", q:"In OPQRST, what does the 'S' stand for?", opts:["Site","Symptoms","Severity","Social history"], ans:2, exp:"OPQRST: Onset, Palliating/Provoking, Quality, Radiation, <strong>Severity</strong>, Time. É o roteiro clássico americano para anamnese de dor." },
+
+// ── ROUND 11: Documentation ──
+{ cat:"Documentação", q:"What is a 'Discharge Summary'?", opts:["A prescription form","A document summarizing the patient's hospitalization at discharge","The patient's consent form","A referral letter to a specialist"], ans:1, exp:"<strong>Discharge Summary</strong> = sumário de alta — documento que resume toda a internação e orienta os próximos passos do cuidado." },
+{ cat:"Documentação", q:"EMR stands for:", opts:["Emergency Medical Report","Electronic Medical Record","External Medical Review","Emergency Medication Record"], ans:1, exp:"<strong>EMR = Electronic Medical Record</strong> — prontuário eletrônico. Também: EHR (Electronic Health Record) — mais abrangente." },
+{ cat:"Documentação", q:"SOAP notes are structured as:", opts:["Symptoms, Observations, Assessment, Plan","Subjective, Objective, Assessment, Plan","Signs, Observations, Analysis, Plan","Summary, Output, Assessment, Procedures"], ans:1, exp:"<strong>SOAP = Subjective, Objective, Assessment, Plan</strong> — o formato padrão de evolução médica nos EUA." },
+{ cat:"Documentação", q:"A 'Referral Letter' is:", opts:["A complaint letter","A letter of recommendation for residency","A letter sent to another specialist with clinical information","A letter to the patient's employer"], ans:2, exp:"<strong>Referral Letter</strong> = carta de encaminhamento — enviada ao especialista com resumo do caso e motivo do encaminhamento." },
+{ cat:"Documentação", q:"What does DNR mean?", opts:["Do Not Report","Do Not Resuscitate","Daily Nursing Record","Discharge Note Required"], ans:1, exp:"<strong>DNR = Do-Not-Resuscitate</strong> — ordem de não reanimação. Versão mais centrada no paciente: AND (Allow Natural Death)." },
+{ cat:"Documentação", q:"'I wrote a prescription for metformin.' The word 'prescription' in Portuguese is:", opts:["Relatório","Laudo","Receita médica","Atestado"], ans:2, exp:"<strong>Prescription = receita médica</strong>. Cuidado: <em>prescription</em> em inglês não confundir com <em>recipe</em> = receita culinária." },
+{ cat:"Documentação", q:"A 'Consent Form' is:", opts:["Ficha de admissão","Termo de consentimento informado","Atestado médico","Prontuário"], ans:1, exp:"<strong>Consent Form = Termo de Consentimento Informado</strong>. <em>'The patient signed the consent form before the procedure.'</em>" },
+{ cat:"Documentação", q:"'The radiologist's report described a 2cm nodule.' This document is a:", opts:["Referral letter","Medical certificate","Imaging report / Lab report","Discharge summary"], ans:2, exp:"<strong>Imaging Report / Lab Report</strong> = laudo de imagem / laboratorial. Emitido pelo especialista que analisou o exame." },
+{ cat:"Documentação", q:"What is the difference between EMR and EHR?", opts:["They are exactly the same","EMR is paper-based; EHR is digital","EHR is broader, including health data beyond one hospital","EMR is for emergencies only"], ans:2, exp:"<strong>EHR (Electronic Health Record)</strong> inclui dados de múltiplos provedores e é mais abrangente. <em>EMR</em> é mais específico de um estabelecimento." },
+{ cat:"Documentação", q:"'Admission Form' is filled when:", opts:["The patient is discharged","The patient arrives and is admitted to the hospital","The patient requests a prescription","The patient signs a DNR"], ans:1, exp:"<strong>Admission Form = ficha de admissão</strong> — preenchida no momento em que o paciente é internado no hospital." },
+
+// ── ROUND 12: Abbreviations ──
+{ cat:"Abreviaturas", q:"What does 'PRN' mean on a prescription?", opts:["Every 4 hours","As needed","Immediately","Before meals"], ans:1, exp:"<strong>PRN = pro re nata = as needed</strong> = se necessário. <em>'Paracetamol 500mg PRN for fever or pain.'</em>" },
+{ cat:"Abreviaturas", q:"BID means:", opts:["Three times a day","Once daily","Twice a day","Four times a day"], ans:2, exp:"<strong>BID = bis in die = twice a day</strong> = duas vezes ao dia. <em>TID</em> = três vezes; <em>QID</em> = quatro vezes." },
+{ cat:"Abreviaturas", q:"'NPO' on a patient's chart means:", opts:["No previous operations","No physical output","Nothing by mouth","Normal post-op"], ans:2, exp:"<strong>NPO = nil per os = nothing by mouth</strong> = nada por via oral. Paciente não pode comer nem beber." },
+{ cat:"Abreviaturas", q:"'c/o' in a SOAP note means:", opts:["Care of","Chief officer","Complains of","Continuation of"], ans:2, exp:"<strong>c/o = complains of</strong> = queixa de. <em>'Pt c/o chest pain and dyspnea.'</em>" },
+{ cat:"Abreviaturas", q:"What does 'Hx' stand for?", opts:["Heart examination","History","Hypertension","Hemoglobin"], ans:1, exp:"<strong>Hx = History</strong> = história clínica. <em>'PMHx = Past Medical History.'</em>" },
+{ cat:"Abreviaturas", q:"'STAT' on a drug order means:", opts:["Standard","Subcutaneous","Immediately","Scheduled"], ans:2, exp:"<strong>STAT = statim = immediately</strong> = imediatamente, com urgência. <em>'Order a CBC STAT.'</em>" },
+{ cat:"Abreviaturas", q:"'SOB' is a common abbreviation for:", opts:["Severity of bleeding","Signs of bleeding","Shortness of breath","Subcutaneous obstruction"], ans:2, exp:"<strong>SOB = Shortness of Breath</strong> = dispneia. <em>'The patient presented with SOB and chest pain.'</em>" },
+{ cat:"Abreviaturas", q:"CBC stands for:", opts:["Cardiovascular Baseline Check","Complete Blood Count","Chest Biomarker Count","Central Blood Culture"], ans:1, exp:"<strong>CBC = Complete Blood Count</strong> = hemograma completo. Inclui WBC, RBC, hemoglobina, hematócrito, plaquetas." },
+{ cat:"Abreviaturas", q:"'Dx' is the abbreviation for:", opts:["Drug","Discharge","Diagnosis","Dextrose"], ans:2, exp:"<strong>Dx = Diagnosis</strong> = diagnóstico. <em>Rx</em> = prescription/treatment. <em>Hx</em> = history." },
+{ cat:"Abreviaturas", q:"'PO' on a prescription means the medication should be given:", opts:["Through an IV","By injection","By mouth","Through a nasogastric tube"], ans:2, exp:"<strong>PO = per os = by mouth</strong> = via oral. Oposto de <em>IV</em> (intravenosa), <em>IM</em> (intramuscular), <em>SQ/SC</em> (subcutânea)." },
+
+// ── ROUND 13: Register Awareness ──
+{ cat:"Registro Clínico", q:"'Her sats dropped.' In which register is this sentence?", opts:["Formal clinical writing","Academic journal","Spoken — colleague to colleague","Patient communication"], ans:2, exp:"<strong>Coloquial/falado entre colegas</strong>: <em>'Her sats dropped.'</em> No prontuário: <em>'Oxygen saturation decreased to 88%.'</em> Para o paciente: <em>'Your oxygen levels dropped.'</em>" },
+{ cat:"Registro Clínico", q:"'The patient presented with tachycardia and pyrexia.' This is:", opts:["Patient-friendly language","Spoken clinical language","Formal written / EMR language","Nursing documentation"], ans:2, exp:"<strong>Formal/escrito</strong>: <em>tachycardia, pyrexia</em> são termos médicos formais, adequados para prontuário e artigos." },
+{ cat:"Registro Clínico", q:"When speaking to a patient about hypertension, you should say:", opts:["You have hypertension","Your blood pressure is elevated — it's higher than it should be","BP is hypertensive — systolic above 140","You have a cardiovascular risk factor"], ans:1, exp:"Para pacientes, use <strong>linguagem acessível</strong>: <em>'Your blood pressure is high.'</em> Termos técnicos como <em>hypertension</em> devem ser explicados." },
+{ cat:"Registro Clínico", q:"'We commenced empirical antibiotic therapy.' In which context is this best used?", opts:["Talking to a patient","Speaking to a colleague informally","Writing in the EMR or medical report","Explaining to a family member"], ans:2, exp:"<strong>Commenced empirical antibiotic therapy</strong> é linguagem formal para <strong>prontuário e relatórios</strong>. Com o colega: <em>'started ABX.'</em> Com o paciente: <em>'started some antibiotics.'</em>" },
+{ cat:"Registro Clínico", q:"'She's tachy and febrile — I'm thinking sepsis.' This is:", opts:["EMR documentation language","Language for presenting to a consultant","Language for speaking to a patient","Academic writing"], ans:1, exp:"<strong>Linguagem falada com colega</strong>: rápida, usa abreviaturas (<em>tachy</em>), raciocínio verbal. No prontuário, seria: <em>'HR 118bpm, temp 38.9°C. Sepsis protocol initiated.'</em>" },
+{ cat:"Registro Clínico", q:"A 'myocardial infarction' in patient language is:", opts:["A cardiac arrhythmia","A stroke","A heart attack","A pulmonary embolism"], ans:2, exp:"Para pacientes: <strong>heart attack</strong>. Com colegas: <em>MI</em> ou <em>heart attack</em>. Formal/escrito: <em>myocardial infarction</em>. Para pacientes, sempre priorize clareza." },
+{ cat:"Registro Clínico", q:"'We're going to give you some medicine through the drip.' 'Drip' here means:", opts:["Oral medication","A blood test","An IV line / intravenous infusion","A syringe injection"], ans:2, exp:"<strong>Drip</strong> = soro, acesso venoso, infusão IV — linguagem informal para pacientes. Formal: <em>'administer IV medication.'</em>" },
+{ cat:"Registro Clínico", q:"The formal term for 'kidney stone' in medical writing is:", opts:["Renolithiasis","Nephrolithiasis","Urolithiasis","Calculolithiasis"], ans:1, exp:"<strong>Nephrolithiasis</strong> = cálculo renal (litíase renal). Com colegas: <em>kidney stone</em>. Para pacientes: <em>'a stone in your kidney.'</em>" },
+{ cat:"Registro Clínico", q:"'Your oxygen levels dropped a bit.' This sentence is aimed at:", opts:["A colleague in a round","The patient or their family","An academic conference","The medical record"], ans:1, exp:"Linguagem <strong>acessível para o paciente/família</strong>: simples, sem jargão. <em>'Dropped a bit'</em> suaviza a seriedade sem ser evasivo." },
+{ cat:"Registro Clínico", q:"Which vocabulary pair is INCORRECT?", opts:["Formal: dyspnea | Patient: trouble breathing","Formal: hypertension | Patient: high blood pressure","Formal: tachycardia | Patient: your heart is beating too fast","Formal: fever | Patient: pyrexia"], ans:3, exp:"<strong>Pyrexia</strong> é o termo formal para febre — não a versão para pacientes. O inverso correto: Formal: <em>pyrexia</em> | Paciente: <em>'you have a fever.'</em>" },
+
+// ── ROUND 14: Mixed Clinical Vocabulary ──
+{ cat:"Vocabulário Misto", q:"'The patient was submitted to an appendectomy.' 'Submitted to' means the same as:", opts:["Performed","Carried out","Underwent","Prescribed"], ans:2, exp:"<strong>Submitted to = underwent</strong> = ser submetido a. São equivalentes. <em>Submitted to</em> é mais formal e passivo." },
+{ cat:"Vocabulário Misto", q:"'Unremarkable physical exam.' In clinical English, 'unremarkable' means:", opts:["Impressive","Abnormal","Within normal limits — no significant findings","Incomplete"], ans:2, exp:"<strong>Unremarkable</strong> = sem alterações dignas de nota, dentro da normalidade. <em>'The abdomen was soft and unremarkable.'</em>" },
+{ cat:"Vocabulário Misto", q:"'Soft but tender on epigastric palpation.' 'Tender' here means:", opts:["Gentle","Painful when touched","Normal","Soft"], ans:1, exp:"<strong>Tender</strong> em contexto clínico = doloroso à palpação. <em>'The abdomen was tender in the right lower quadrant.'</em>" },
+{ cat:"Vocabulário Misto", q:"'Denies fever, chills, and weight loss.' In a clinical note, 'denies' means:", opts:["The patient lied about symptoms","The patient refuses treatment","The patient reports the ABSENCE of those symptoms","The patient forgot to mention them"], ans:2, exp:"<strong>Denies</strong> em prontuário = reporta a ausência de. <em>'She denies any drug allergies.'</em> = ela não tem alergias conhecidas." },
+{ cat:"Vocabulário Misto", q:"Which is the correct way to document a diagnosis?", opts:["The patient is sick with lupus","Dx: Systemic Lupus Erythematosus","The patient got lupus","The patient has the lupus disease"], ans:1, exp:"<strong>Dx: Systemic Lupus Erythematosus</strong> — use a abreviatura <em>Dx</em> seguida do nome correto da doença em documentação clínica." },
+{ cat:"Vocabulário Misto", q:"'On examination, the chest was clear to auscultation bilaterally.' This describes:", opts:["A chest X-ray result","A lab finding","A physical examination finding","An echocardiogram finding"], ans:2, exp:"<strong>On examination</strong> = durante o exame físico. <em>'Clear to auscultation bilaterally'</em> = pulmões sem ruídos anormais à ausculta." },
+{ cat:"Vocabulário Misto", q:"'The patient was alert and oriented × 3.' What does '× 3' mean?", opts:["Oriented to person, place, and time","Oriented three times per day","Three-point neurological exam","Oriented to three languages"], ans:0, exp:"<strong>Alert and oriented × 3 (A&O × 3)</strong> = orientado em pessoa, lugar e tempo — avaliação neurológica básica do estado mental." },
+{ cat:"Vocabulário Misto", q:"'PMH is significant for hypertension and diabetes.' PMH stands for:", opts:["Physical Medical History","Past Medical History","Primary Medical History","Progressive Medical History"], ans:1, exp:"<strong>PMH = Past Medical History</strong> = antecedentes pessoais. <em>'PMH is significant for…'</em> = tem histórico de…" },
+{ cat:"Vocabulário Misto", q:"'She was discharged home with oral antibiotics.' 'Discharged home' means:", opts:["The patient left without permission","The patient received home-visit care","The patient was given hospital discharge and went home","The patient was transferred to another unit"], ans:2, exp:"<strong>Discharged home</strong> = alta hospitalar, retorno para casa (vs. <em>discharged to a rehab facility</em> = alta para reabilitação)." },
+{ cat:"Vocabulário Misto", q:"'The troponin levels ruled in an acute MI.' This means:", opts:["Troponin excluded MI","Troponin confirmed the MI diagnosis","Troponin was normal","Troponin was ordered"], ans:1, exp:"<strong>Rule in</strong> = confirmar um diagnóstico com base nos resultados. <em>Rule out</em> = excluir. Neste caso, troponina elevada confirmou o IAM." },
+
+// ── ROUND 15: Comprehensive Review ──
+{ cat:"Revisão Geral", q:"'I'm on rounds.' This means the physician is:", opts:["Operating","In the ICU","Visiting inpatients in the ward","Working in the ER"], ans:2, exp:"<strong>On rounds</strong> = fazendo visita aos pacientes internados. Três construções corretas: <em>make rounds, be on rounds, round on patients.</em>" },
+{ cat:"Revisão Geral", q:"'Elevated WBC count.' In Portuguese, this is:", opts:["Leucócitos baixos","Contagem de glóbulos brancos elevada","Hemoglobina elevada","Plaquetas elevadas"], ans:1, exp:"<strong>WBC = White Blood Cell = leucócitos</strong>. <em>Elevated</em> = elevado. <em>'WBC count was 18,000.'</em>" },
+{ cat:"Revisão Geral", q:"A patient says: 'I want a different doctor.' The correct clinical term is:", opts:["The patient ordered a new doctor","The patient demanded a different physician","The patient prescribed a change","The patient required a different nurse"], ans:1, exp:"<strong>Demanded</strong> = quando o paciente exige de forma impositiva. <em>Request</em> seria mais educado; <em>demand</em> implica pressão." },
+{ cat:"Revisão Geral", q:"'Stabbing pain' vs 'dull pain' — which is localized and lower intensity?", opts:["Stabbing","Dull","Both are the same","Neither"], ans:1, exp:"<strong>Dull pain</strong> = dor surda, localizada, de menor intensidade. <em>Stabbing pain</em> = dor em facada, aguda e intensa." },
+{ cat:"Revisão Geral", q:"'The attending approved the discharge.' Who is the attending?", opts:["The most junior doctor","The charge nurse","The physician legally responsible for the patient","The hospital director"], ans:2, exp:"<strong>Attending</strong> = médico sênior legalmente responsável pelo paciente. Somente o attending pode aprovar certas decisões clínicas." },
+{ cat:"Revisão Geral", q:"On a prescription: 'Amoxicillin 500mg TID × 7 days.' TID means:", opts:["Twice a day","Three times a day","Four times a day","Once daily"], ans:1, exp:"<strong>TID = ter in die = three times a day</strong> = três vezes ao dia. <em>BID</em> = duas vezes; <em>QID</em> = quatro vezes." },
+{ cat:"Revisão Geral", q:"'She presented with a chief complaint of chest pain.' CC stands for:", opts:["Clinical Condition","Central Complaint","Chief Complaint","Clinical Chart"], ans:2, exp:"<strong>CC = Chief Complaint</strong> = queixa principal — o motivo principal que trouxe o paciente ao hospital ou consultório." },
+{ cat:"Revisão Geral", q:"'I referred him to oncology.' This means:", opts:["I transferred the patient to oncology ICU","I admitted the patient to the oncology ward","I sent the patient to an oncologist for evaluation","I consulted oncology by phone"], ans:2, exp:"<strong>Refer</strong> = encaminhar. <em>'I referred him to oncology'</em> = encaminhei ao oncologista para avaliação e acompanhamento." },
+{ cat:"Revisão Geral", q:"'The patient requires urgent attention.' Who or what requires it?", opts:["The doctor","The nurse","The clinical situation / the patient's condition","The family"], ans:2, exp:"<strong>Require</strong> = necessidade clínica objetiva. Não é pedido do paciente (<em>demand</em>) nem ordem do médico (<em>order</em>) — é o que a situação exige." },
+{ cat:"Revisão Geral", q:"Which sentence best demonstrates mastery of all key distinctions in Medical Terminology 1?", opts:["The patient performed a surgery and attended the hospital","I attended to 10 inpatients during my round; the attending ordered labs and the patient underwent the procedure","The patient ordered a blood exam and the nurse prescribed antibiotics","I assessed the options and evaluated the patient's abdomen at the same time"], ans:1, exp:"<strong>Perfeito:</strong> <em>attend to</em> (atender pacientes), <em>attending</em> (médico responsável), <em>order labs</em> (médico solicita), <em>underwent</em> (paciente recebe). Cada palavra no lugar certo!" },
+
+]; // end ALL_QUESTIONS
+
+
+// ══════════════════════════════════════════════════════════
+//   STATE
+// ══════════════════════════════════════════════════════════
+let studentName = '';
+let currentRound = 0;       // 0-indexed
+let currentQInRound = 0;    // 0-indexed within round
+let totalCorrect = 0;
+let totalWrong = 0;
+let roundCorrect = 0;
+let roundLog = [];          // {q, chosen, correct, isCorrect}
+let answered = false;
+
+const ROUNDS = 15;
+const QS_PER_ROUND = 10;
+
+// Each round is a fixed slice of ALL_QUESTIONS (already ordered 10 per round)
+function getRoundQuestions(roundIdx) {
+  return ALL_QUESTIONS.slice(roundIdx * QS_PER_ROUND, (roundIdx + 1) * QS_PER_ROUND);
+}
+
+// ══════════════════════════════════════════════════════════
+//   SCREENS
+// ══════════════════════════════════════════════════════════
+function showScreen(id) {
+  ['screen-welcome','screen-goodluck','screen-quiz','screen-roundresult','screen-final']
+    .forEach(s => {
+      const el = document.getElementById(s);
+      el.style.display = 'none';
+    });
+  const target = document.getElementById(id);
+  target.style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Welcome → Good Luck ──
+document.getElementById('btn-start').addEventListener('click', () => {
+  const input = document.getElementById('student-name').value.trim();
+  if (!input) {
+    document.getElementById('student-name').focus();
+    document.getElementById('student-name').style.borderColor = 'rgba(224,112,112,.6)';
+    return;
+  }
+  studentName = input;
+  document.getElementById('gl-name-display').textContent = studentName + '!';
+  showScreen('screen-goodluck');
+});
+
+document.getElementById('student-name').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('btn-start').click();
+});
+document.getElementById('student-name').addEventListener('input', () => {
+  document.getElementById('student-name').style.borderColor = '';
+});
+
+// ── Good Luck → Quiz ──
+document.getElementById('btn-go').addEventListener('click', () => {
+  startRound(0);
+});
+
+// ══════════════════════════════════════════════════════════
+//   QUIZ LOGIC
+// ══════════════════════════════════════════════════════════
+function startRound(roundIdx) {
+  currentRound = roundIdx;
+  currentQInRound = 0;
+  roundCorrect = 0;
+  roundLog = [];
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const qs = getRoundQuestions(currentRound);
+  const q = qs[currentQInRound];
+
+  // Update meta
+  document.getElementById('round-label').textContent = `Round ${currentRound + 1} of ${ROUNDS}`;
+  document.getElementById('q-counter').textContent = `${currentQInRound + 1} / ${QS_PER_ROUND}`;
+  const pct = (currentQInRound / QS_PER_ROUND) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // Score badge
+  document.getElementById('sb-correct').textContent = roundCorrect;
+  document.getElementById('sb-wrong').textContent = currentQInRound - roundCorrect;
+  document.getElementById('sb-total').textContent = `${totalCorrect} / 150`;
+
+  // Question
+  document.getElementById('q-category').textContent = q.cat;
+  document.getElementById('q-text').textContent = q.q;
+
+  // Options
+  const wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span><span class="option-icon"></span>`;
+    btn.addEventListener('click', () => handleAnswer(i, q));
+    wrap.appendChild(btn);
+  });
+
+  // Reset feedback & next
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+  fb.style.display = 'none';
+
+  const btnNext = document.getElementById('btn-next');
+  btnNext.classList.remove('visible');
+  btnNext.textContent = currentQInRound < QS_PER_ROUND - 1 ? 'Next Question →' : 'See Round Results →';
+
+  // Re-trigger animation
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = '';
+}
+
+function handleAnswer(chosenIdx, q) {
+  if (answered) return;
+  answered = true;
+
+  const isCorrect = chosenIdx === q.ans;
+  const btns = document.querySelectorAll('.option');
+
+  btns.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === q.ans) {
+      btn.classList.add('correct');
+      btn.querySelector('.option-icon').textContent = '✓';
+    } else if (i === chosenIdx && !isCorrect) {
+      btn.classList.add('wrong');
+      btn.querySelector('.option-icon').textContent = '✗';
+    }
+  });
+
+  if (isCorrect) {
+    totalCorrect++;
+    roundCorrect++;
+  } else {
+    totalWrong++;
+  }
+
+  // Update scoreboard
+  document.getElementById('sb-correct').textContent = roundCorrect;
+  document.getElementById('sb-wrong').textContent = (currentQInRound + 1) - roundCorrect;
+  document.getElementById('sb-total').textContent = `${totalCorrect} / 150`;
+
+  // Feedback
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'block';
+  fb.className = 'feedback show ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
+  fb.innerHTML = (isCorrect
+    ? '<strong>Correto!</strong> '
+    : `<strong>Não desta vez.</strong> A resposta correta é: <strong>${q.opts[q.ans]}</strong>. `)
+    + q.exp;
+
+  // Log for review
+  roundLog.push({
+    q: q.q,
+    chosen: q.opts[chosenIdx],
+    correct: q.opts[q.ans],
+    isCorrect
+  });
+
+  document.getElementById('btn-next').classList.add('visible');
+}
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  currentQInRound++;
+  if (currentQInRound >= QS_PER_ROUND) {
+    showRoundResult();
+  } else {
+    renderQuestion();
+  }
+});
+
+// ══════════════════════════════════════════════════════════
+//   ROUND RESULT
+// ══════════════════════════════════════════════════════════
+function showRoundResult() {
+  showScreen('screen-roundresult');
+  document.getElementById('rr-round-label').textContent = `Round ${currentRound + 1} Complete`;
+  document.getElementById('rr-score-n').textContent = roundCorrect;
+
+  const pct = roundCorrect / QS_PER_ROUND;
+  let title, msg;
+  if (pct === 1)      { title = 'Perfect Round!'; msg = `Você acertou todas as 10 perguntas desta rodada, ${studentName}. Domínio total.`; }
+  else if (pct >= .8) { title = 'Excellent!';     msg = `${roundCorrect} de 10 — ótimo desempenho, ${studentName}. Está quase lá!`; }
+  else if (pct >= .6) { title = 'Well done!';     msg = `${roundCorrect} de 10 — bom trabalho, ${studentName}. Revise as erradas e siga em frente.`; }
+  else if (pct >= .4) { title = 'Keep going!';    msg = `${roundCorrect} de 10 — vale revisar o material desta seção antes de continuar, ${studentName}.`; }
+  else                { title = 'Keep studying!'; msg = `${roundCorrect} de 10 — este conteúdo precisa de mais atenção. Volte ao material, ${studentName}.`; }
+
+  document.getElementById('rr-title').textContent = title;
+  document.getElementById('rr-msg').textContent = msg;
+
+  // Review list
+  const reviewDiv = document.getElementById('round-review-list');
+  reviewDiv.innerHTML = `<div class="rr-review-title">Revisão desta rodada</div>`;
+  roundLog.forEach(item => {
+    const div = document.createElement('div');
+    div.className = `review-item ${item.isCorrect ? 'ri-correct' : 'ri-wrong'}`;
+    div.innerHTML = `<span class="ri-icon">${item.isCorrect ? '✓' : '✗'}</span>
+      <span><em>${item.q}</em><br/>
+      ${item.isCorrect ? `Sua resposta: <strong>${item.chosen}</strong>` : `Sua resposta: <s>${item.chosen}</s> — Correta: <strong>${item.correct}</strong>`}
+      </span>`;
+    reviewDiv.appendChild(div);
+  });
+
+  // Button
+  const btnNext = document.getElementById('btn-nextround');
+  const isLast = currentRound >= ROUNDS - 1;
+  btnNext.textContent = isLast ? 'See Final Results →' : `Start Round ${currentRound + 2} →`;
+}
+
+document.getElementById('btn-nextround').addEventListener('click', () => {
+  if (currentRound >= ROUNDS - 1) {
+    showFinal();
+  } else {
+    startRound(currentRound + 1);
+  }
+});
+
+// ══════════════════════════════════════════════════════════
+//   FINAL SCREEN
+// ══════════════════════════════════════════════════════════
+function showFinal() {
+  showScreen('screen-final');
+  document.getElementById('final-name-display').textContent = studentName + '!';
+  document.getElementById('fs-correct').textContent = totalCorrect;
+  document.getElementById('fs-wrong').textContent = totalWrong;
+  const pct = Math.round((totalCorrect / 150) * 100);
+  document.getElementById('fs-pct').textContent = pct + '%';
+
+  let grade, msg;
+  if (pct >= 90)      { grade = 'Outstanding Performance'; msg = `Você domina o vocabulário clínico essencial em inglês, ${studentName}. Este resultado reflete preparo real para contextos internacionais.`; }
+  else if (pct >= 80) { grade = 'Excellent Performance';   msg = `Muito bem, ${studentName}! Você tem uma base sólida. Revise os pontos onde errou e você estará pronto para qualquer round internacional.`; }
+  else if (pct >= 70) { grade = 'Good Performance';        msg = `Bom trabalho, ${studentName}. Você compreende os conceitos principais — com um pouco mais de revisão, o domínio será completo.`; }
+  else if (pct >= 60) { grade = 'Satisfactory';            msg = `Você tem a base, ${studentName}, mas há espaço para crescer. Volte ao material self-study e foque nas seções com mais erros.`; }
+  else                { grade = 'Keep Studying';            msg = `Este quiz mostrou onde focar seus estudos, ${studentName}. Revise o material completo — cada seção tem explicações em português que vão ajudar.`; }
+
+  document.getElementById('final-grade').textContent = grade;
+  document.getElementById('final-msg').textContent = msg;
+}
+
+document.getElementById('btn-restart').addEventListener('click', () => {
+  totalCorrect = 0;
+  totalWrong = 0;
+  studentName = '';
+  document.getElementById('student-name').value = '';
+  showScreen('screen-welcome');
+});
+
+// Init
+showScreen('screen-welcome');
+</script>
+</body>
+</html>
